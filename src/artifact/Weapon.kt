@@ -1,0 +1,18 @@
+package artifact
+class Weapon(
+    name: String,
+    power: Int,
+    rarity: String,
+    val damageType: String,
+    val isTwoHanded: Boolean
+) : MagicItem(name, power, rarity) {
+
+    override fun describe() {
+        super.describe()
+        println("Тип урона: $damageType")
+        println("Двуручное: ${if (isTwoHanded) "Да" else "Нет"}")
+    }
+    override fun use(): String {
+        return "Наносит $damageType урон силой $power"
+    }
+}
